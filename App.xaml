@@ -1,7 +1,7 @@
-﻿<Application x:Class="CharacterInserter.App"
+﻿<Application x:Class="PMG.CharacterInserter.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:CharacterInserter"
+             xmlns:local="clr-namespace:PMG.CharacterInserter"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
          

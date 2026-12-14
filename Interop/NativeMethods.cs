@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace CharacterInserter.Interop;
+namespace PMG.CharacterInserter.Interop;
 
 internal static class NativeMethods
 {

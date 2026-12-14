@@ -1,7 +1,7 @@
 ﻿using Forms = System.Windows.Forms;
 using Drawing = System.Drawing;
 
-namespace CharacterInserter.Services;
+namespace PMG.CharacterInserter.Services;
 
 internal sealed class TrayIconService : IDisposable
 {

@@ -1,4 +1,4 @@
-﻿namespace CharacterInserter.Models;
+﻿namespace PMG.CharacterInserter.Models;
 
 internal sealed record CharacterCaptureState(
 	string Code,

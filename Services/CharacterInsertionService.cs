@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Runtime.InteropServices;
-using CharacterInserter.Interop;
+using PMG.CharacterInserter.Interop;
 
-namespace CharacterInserter.Services;
+namespace PMG.CharacterInserter.Services;
 
 internal sealed class CharacterInsertionService
 {

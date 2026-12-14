@@ -2,13 +2,13 @@
 using System.Windows.Interop;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using CharacterInserter.Interop;
-using CharacterInserter.Models;
-using CharacterInserter.Services;
+using PMG.CharacterInserter.Interop;
+using PMG.CharacterInserter.Models;
+using PMG.CharacterInserter.Services;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CharacterInserter;
+namespace PMG.CharacterInserter;
 
 public partial class MainWindow : Window
 {

@@ -2,7 +2,7 @@
 using System.Data;
 using System.Windows;
 
-namespace CharacterInserter;
+namespace PMG.CharacterInserter;
 
 /// <summary>
 /// Interaction logic for App.xaml

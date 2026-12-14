@@ -1,9 +1,9 @@
 ﻿using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
-using CharacterInserter.Models;
+using PMG.CharacterInserter.Models;
 
-namespace CharacterInserter.Services;
+namespace PMG.CharacterInserter.Services;
 
 internal sealed class CharacterDecoder
 {

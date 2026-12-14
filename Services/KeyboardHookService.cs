@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
 using System.Runtime.InteropServices;
-using CharacterInserter.Interop;
-using CharacterInserter.Models;
+using PMG.CharacterInserter.Interop;
+using PMG.CharacterInserter.Models;
 
-namespace CharacterInserter.Services;
+namespace PMG.CharacterInserter.Services;
 
 internal sealed class KeyboardHookService : IDisposable
 {
