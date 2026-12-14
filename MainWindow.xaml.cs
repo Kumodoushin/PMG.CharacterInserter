@@ -12,8 +12,8 @@ namespace PMG.CharacterInserter;
 
 public partial class MainWindow : Window
 {
-	private const double IdleOpacity = 0.4;
-	private const double ActiveOpacity = 1.0;
+	private readonly SettingsService _settingsService = new();
+	private readonly ApplicationSettings _settings;
 
 	private readonly KeyboardHookService _keyboardHook = new();
 	private readonly CharacterDecoder _decoder = new();
@@ -30,12 +30,17 @@ public partial class MainWindow : Window
 	public MainWindow()
 	{
 		InitializeComponent();
+		_settings = _settingsService.Load();
 
-		var workArea = SystemParameters.WorkArea;
+		RestoreWidgetPosition();
 
-		Left = workArea.Right - Width - 12;
-		Top = workArea.Bottom - Height - 12;
+		Opacity = _settings.IdleOpacity;
 
+		Loaded += (_, _) =>
+		{
+			if (!_settings.WidgetVisible)
+				Hide();
+		};
 		_altCodeInput = new AltCodeInputService(_decoder);
 
 		_altCodeInput.CaptureStarted += OnCaptureStarted;
@@ -52,7 +57,7 @@ public partial class MainWindow : Window
 			() => Dispatch(ToggleVisibility);
 
 		_keyboardHook.Start();
-
+		Closing += (_, _) => SaveSettings();
 		Closed += (_, _) =>
 		{
 			_keyboardHook.Dispose();
@@ -145,8 +150,8 @@ public partial class MainWindow : Window
 	private void UpdateOpacity()
 	{
 		var target = _isCapturing || _isDragging
-			? ActiveOpacity
-			: IdleOpacity;
+			? _settings.ActiveOpacity
+			: _settings.IdleOpacity;
 
 		AnimateOpacity(target);
 	}
@@ -157,7 +162,7 @@ public partial class MainWindow : Window
 		{
 			From = Opacity,
 			To = target,
-			Duration = TimeSpan.FromMilliseconds(150),
+			Duration = TimeSpan.FromMilliseconds(_settings.AnimationDurationMs),
 
 			EasingFunction = new QuadraticEase
 			{
@@ -220,7 +225,6 @@ public partial class MainWindow : Window
 
 		UpdateOpacity();
 	}
-
 	private void EndDrag()
 	{
 		_isDragging = false;
@@ -228,6 +232,8 @@ public partial class MainWindow : Window
 		WidgetSurface.ReleaseMouseCapture();
 
 		UpdateOpacity();
+
+		SaveSettings();
 	}
 
 	private void ToggleVisibility()
@@ -236,6 +242,8 @@ public partial class MainWindow : Window
 			Hide();
 		else
 			Show();
+
+		SaveSettings();
 	}
 
 	private void Dispatch(Action action)
@@ -243,5 +251,44 @@ public partial class MainWindow : Window
 		Dispatcher.BeginInvoke(
 			DispatcherPriority.Background,
 			action);
+	}
+	private void RestoreWidgetPosition()
+	{
+		var workArea = SystemParameters.WorkArea;
+
+		Left = workArea.Right - Width - 12;
+		Top = workArea.Bottom - Height - 12;
+
+		if (_settings.WidgetLeft is not double left ||
+			_settings.WidgetTop is not double top)
+		{
+			return;
+		}
+
+		var virtualScreen = new Rect(
+			SystemParameters.VirtualScreenLeft,
+			SystemParameters.VirtualScreenTop,
+			SystemParameters.VirtualScreenWidth,
+			SystemParameters.VirtualScreenHeight);
+
+		var widgetBounds = new Rect(
+			left,
+			top,
+			Width,
+			Height);
+
+		if (virtualScreen.Contains(widgetBounds))
+		{
+			Left = left;
+			Top = top;
+		}
+	}
+	private void SaveSettings()
+	{
+		_settings.WidgetLeft = Left;
+		_settings.WidgetTop = Top;
+		_settings.WidgetVisible = IsVisible;
+
+		_settingsService.Save(_settings);
 	}
 }
